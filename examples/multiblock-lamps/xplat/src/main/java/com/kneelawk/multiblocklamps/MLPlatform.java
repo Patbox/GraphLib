@@ -38,6 +38,5 @@ public interface MLPlatform {
     MLPlatform INSTANCE = ServiceLoader.load(MLPlatform.class).findFirst()
         .orElseThrow(() -> new RuntimeException("Failed to load Multiblock Lamps platform"));
 
-    <T extends Block> Supplier<T> registerBlockWithItem(String path, Function<ResourceKey<Block>, T> creator,
-                                                        MapCodec<? extends Block> codec);
+    <T extends Block> Supplier<T> registerBlockWithItem(String path, Function<ResourceKey<Block>, T> creator);
 }

@@ -52,15 +52,8 @@ public class LampConnectorBlock extends Block implements ConnectableBlock {
     // Vanilla Stuff
     //
 
-    public static final MapCodec<ConnectedLampBlock> CODEC = simpleCodec(ConnectedLampBlock::new);
-
     public LampConnectorBlock(Properties settings) {
         super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     //

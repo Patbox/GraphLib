@@ -44,14 +44,12 @@ import static com.kneelawk.multiblocklamps.MultiblockLamps.id;
 
 public class MLPlatformImpl implements MLPlatform {
     @Override
-    public <T extends Block> Supplier<T> registerBlockWithItem(String path, Function<ResourceKey<Block>, T> creator,
-                                                               MapCodec<? extends Block> codec) {
+    public <T extends Block> Supplier<T> registerBlockWithItem(String path, Function<ResourceKey<Block>, T> creator) {
         Identifier id = id(path);
         T block = creator.apply(ResourceKey.create(Registries.BLOCK, id));
         MultiblockLampsFabric.BLOCKS.add(new Pair<>(id, block));
         MultiblockLampsFabric.ITEMS.add(new Pair<>(id,
             new BlockItem(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)))));
-        MultiblockLampsFabric.BLOCK_TYPES.add(new Pair<>(id, codec));
         return () -> block;
     }
 }

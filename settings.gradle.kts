@@ -88,7 +88,7 @@ val neoforge = true
 
 module(xplat, "core-xplat")
 module(fabric, "core-fabric")
-module(neoforge, "core-neoforge")
+//module(neoforge, "core-neoforge")
 //module(xplat, "debugrender-xplat")
 //module(fabric, "debugrender-fabric")
 //module(neoforge, "debugrender-neoforge")
@@ -100,7 +100,7 @@ module(neoforge, "core-neoforge")
 //module(neoforge, "syncing-knet-neoforge")
 //module(fabric, "syncing-lns")
 
-example("multiblock-lamps", xplat to "xplat", fabric to "fabric", neoforge to "neoforge")
+example("multiblock-lamps", xplat to "xplat", fabric to "fabric")
 
 //javadoc(xplat, "xplat")
 //javadoc(fabric, "fabric")

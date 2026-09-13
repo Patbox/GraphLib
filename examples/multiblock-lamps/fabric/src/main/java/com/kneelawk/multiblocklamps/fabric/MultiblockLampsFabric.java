@@ -51,7 +51,6 @@ import static com.kneelawk.multiblocklamps.MultiblockLamps.LAMP_CONNECTOR_BLOCK;
 public class MultiblockLampsFabric implements ModInitializer {
     public static final List<Pair<Identifier, Block>> BLOCKS = new ObjectArrayList<>();
     public static final List<Pair<Identifier, Item>> ITEMS = new ObjectArrayList<>();
-    public static final List<Pair<Identifier, MapCodec<? extends Block>>> BLOCK_TYPES = new ObjectArrayList<>();
 
     @Override
     public void onInitialize() {
@@ -59,7 +58,6 @@ public class MultiblockLampsFabric implements ModInitializer {
 
         register(BLOCKS, BuiltInRegistries.BLOCK);
         register(ITEMS, BuiltInRegistries.ITEM);
-        register(BLOCK_TYPES, BuiltInRegistries.BLOCK_TYPE);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(outpur -> {
             outpur.accept(CONNECTED_LAMP_BLOCK.get());

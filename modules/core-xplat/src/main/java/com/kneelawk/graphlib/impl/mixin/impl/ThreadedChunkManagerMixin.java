@@ -39,13 +39,13 @@ public class ThreadedChunkManagerMixin implements GraphWorldStorageAccess {
     private ServerGraphWorldStorage storage;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void onCreate(ServerLevel serverLevel, LevelStorageSource.LevelStorageAccess levelStorageAccess,
-                          DataFixer dataFixer, StructureTemplateManager structureTemplateManager, Executor executor,
-                          BlockableEventLoop blockableEventLoop, LightChunkGetter lightChunkGetter,
-                          ChunkGenerator chunkGenerator, ChunkStatusUpdateListener chunkStatusUpdateListener,
-                          Supplier supplier, TicketStorage ticketStorage, int i, boolean bl, CallbackInfo ci) {
-        storage = new ServerGraphWorldStorage(levelStorageAccess, serverLevel,
-            levelStorageAccess.getDimensionPath(serverLevel.dimension()).resolve(Constants.DATA_DIRNAME), bl);
+    private void onCreate(ServerLevel level, LevelStorageSource.LevelStorageAccess levelStorage, DataFixer dataFixer,
+                          StructureTemplateManager structureManager, Executor executor,
+                          BlockableEventLoop mainThreadExecutor, LightChunkGetter chunkGetter, ChunkGenerator generator,
+                          ChunkStatusUpdateListener chunkStatusListener, TicketStorage ticketStorage,
+                          int serverViewDistance, boolean syncWrites, CallbackInfo ci) {
+        storage = new ServerGraphWorldStorage(levelStorage, level,
+            levelStorage.getDimensionPath(level.dimension()).resolve(Constants.DATA_DIRNAME), syncWrites);
     }
 
     @Inject(method = "saveAllChunks", at = @At("HEAD"))

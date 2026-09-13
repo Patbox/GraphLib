@@ -55,7 +55,6 @@ public class ConnectedLampBlock extends Block implements ConnectableBlock {
     // Vanilla Stuff
     //
 
-    public static final MapCodec<ConnectedLampBlock> CODEC = simpleCodec(ConnectedLampBlock::new);
     public static final BooleanProperty LIT = RedstoneTorchBlock.LIT;
 
     public ConnectedLampBlock(Properties settings) {
@@ -63,10 +62,6 @@ public class ConnectedLampBlock extends Block implements ConnectableBlock {
         this.registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
