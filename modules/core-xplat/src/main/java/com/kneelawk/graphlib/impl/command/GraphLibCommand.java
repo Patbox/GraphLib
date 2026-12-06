@@ -14,9 +14,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -29,7 +30,6 @@ import net.minecraft.server.level.ServerLevel;
 
 import com.kneelawk.graphlib.impl.Constants;
 import com.kneelawk.graphlib.impl.GraphLibImpl;
-import com.kneelawk.graphlib.impl.event.InternalEvents;
 import com.kneelawk.graphlib.impl.graph.GraphUniverseImpl;
 import com.kneelawk.graphlib.impl.graph.RebuildChunksListener;
 
@@ -46,12 +46,12 @@ public class GraphLibCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         RequiredArgumentBuilder<CommandSourceStack, Identifier> universeBuilder =
             argument("universe", IdentifierArgument.id())
-                .suggests((context, builder) -> {
+                .suggests(SuggestionProviders.serverOnly((_, context, builder) -> {
                     String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
-                    SharedSuggestionProvider.filterResources(GraphLibImpl.UNIVERSE.keySet(), remaining,
+                    SuggestionContext.filterResources(GraphLibImpl.UNIVERSE.keySet(), remaining,
                         Function.identity(), id -> builder.suggest(id.toString()));
                     return builder.buildFuture();
-                })
+                }))
                 .then(literal("updateblocks")
                     .then(argument("from", BlockPosArgument.blockPos())
                         .then(argument("to", BlockPosArgument.blockPos())
